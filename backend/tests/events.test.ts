@@ -70,6 +70,7 @@ describe('POST /api/events', () => {
     ['missing name', { name: undefined }],
     ['unknown category', { category: 'circus' }],
     ['invalid date', { dateTime: 'next friday' }],
+    ['a date in the past', { dateTime: PAST_DATE }],
     ['negative price', { ticketPrice: -1 }],
     ['fractional seats', { seatsAvailable: 10.5 }],
     ['negative seats', { seatsAvailable: -5 }],

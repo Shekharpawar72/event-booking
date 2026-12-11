@@ -7,6 +7,10 @@ import { PgUserRepository } from './auth/userRepository';
 import { TokenService } from './auth/tokenService';
 import { AuthService } from './auth/authService';
 import { authRoutes } from './auth/authRoutes';
+import { authenticate } from './middleware/auth';
+import { PgEventRepository } from './events/eventRepository';
+import { EventService } from './events/eventService';
+import { eventRoutes } from './events/eventRoutes';
 
 /**
  * Builds the Express application and wires dependencies together (the composition root).
@@ -16,6 +20,8 @@ export function createApp(): Express {
   const pool = getPool();
   const tokens = new TokenService(config.jwtSecret, config.jwtExpiresIn);
   const authService = new AuthService(new PgUserRepository(pool), tokens, config.adminEmails);
+  const eventService = new EventService(new PgEventRepository(pool));
+  const requireAuth = authenticate(tokens);
 
   const app = express();
   app.use(cors({ origin: config.corsOrigin }));
@@ -25,6 +31,7 @@ export function createApp(): Express {
     res.json({ status: 'ok' });
   });
   app.use('/api/auth', authRoutes(authService));
+  app.use('/api/events', requireAuth, eventRoutes(eventService));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
