@@ -1,0 +1,80 @@
+FRONTEND TEST REPORT  (2026-12-11)
+Command: cd frontend && npm run test:coverage   (Vitest + React Testing Library)
+
+
+ RUN  v5.1.2 /home/claude/event-booking/frontend
+      Coverage enabled with v8
+
+ ✓ src/pages/pages.test.tsx > EventsPage > lists upcoming events and books tickets 182ms
+ ✓ src/pages/pages.test.tsx > EventsPage > searches with the chosen category and name 99ms
+ ✓ src/pages/pages.test.tsx > EventsPage > shows an error if events cannot be loaded 9ms
+ ✓ src/pages/pages.test.tsx > MyBookingsPage > cancels a booking and shows it as cancelled 36ms
+ ✓ src/pages/pages.test.tsx > MyBookingsPage > shows an empty state when there are no bookings 6ms
+ ✓ src/pages/pages.test.tsx > AdminPage > adds seats to an event 63ms
+ ✓ src/pages/pages.test.tsx > AdminPage > deletes an event after confirmation 39ms
+ ✓ src/pages/pages.test.tsx > AdminPage > edits an event and shows the server error for a duplicate code 78ms
+ ✓ src/pages/pages.test.tsx > AdminPage > creates a new event 201ms
+ ✓ src/App.test.tsx > routing and auth > sends visitors who are not logged in to the login page 96ms
+ ✓ src/App.test.tsx > routing and auth > logs in and shows the events page 198ms
+ ✓ src/App.test.tsx > routing and auth > shows the server message when login fails 159ms
+ ✓ src/App.test.tsx > routing and auth > hides the admin link and admin page from normal users 19ms
+ ✓ src/App.test.tsx > routing and auth > shows the admin link to admins 11ms
+ ✓ src/components/EventForm.test.tsx > EventForm > submits typed values for a new event 434ms
+ ✓ src/components/EventForm.test.tsx > EventForm > shows the server error and keeps the form filled 28ms
+ ✓ src/components/EventCard.test.tsx > EventCard > shows the event details 103ms
+ ✓ src/components/EventCard.test.tsx > EventCard > disables the Book button when the event is sold out 10ms
+ ✓ src/components/EventCard.test.tsx > EventCard > disables the Book button when the event has already started 8ms
+ ✓ src/components/EventCard.test.tsx > EventCard > lets the user choose a number of tickets and see the total before booking 126ms
+ ✓ src/components/EventCard.test.tsx > EventCard > does not allow choosing more tickets than seats available 47ms
+ ✓ src/components/EventCard.test.tsx > EventCard > shows the server error if booking fails 48ms
+ ✓ src/components/BookingCard.test.tsx > BookingCard > shows the booking details 89ms
+ ✓ src/components/BookingCard.test.tsx > BookingCard > cancels after the user confirms 68ms
+ ✓ src/components/BookingCard.test.tsx > BookingCard > has no Cancel button for a cancelled booking 7ms
+ ✓ src/components/BookingCard.test.tsx > BookingCard > has no Cancel button once the event has started 4ms
+ ✓ src/lib/eventStatus.test.ts > bookingAvailability > is bookable when seats remain and the event is in the future 3ms
+ ✓ src/lib/eventStatus.test.ts > bookingAvailability > is sold out when no seats remain 0ms
+ ✓ src/lib/eventStatus.test.ts > bookingAvailability > is closed once the event has started, even with seats left 0ms
+ ✓ src/lib/eventStatus.test.ts > canCancel > allows cancelling a confirmed booking for a future event 0ms
+ ✓ src/lib/eventStatus.test.ts > canCancel > does not allow cancelling a cancelled booking 0ms
+ ✓ src/lib/eventStatus.test.ts > canCancel > does not allow cancelling after the event has started 0ms
+
+ Test Files  6 passed (6)
+      Tests  32 passed (32)
+   Start at  17:59:39
+   Duration  7.26s (environment 43%, tests 35%, setup 12%, import 5%, worker 3%, transform 1%)
+
+Environment  jsdom was created 6 times · 2.68s total, 43% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   79.17 |    75.51 |   74.07 |   79.72 |                   
+ src               |   88.88 |       75 |      75 |    87.5 |                   
+  App.tsx          |   88.88 |       75 |      75 |    87.5 | 43                
+ src/api           |   28.84 |    11.53 |   21.05 |   31.11 |                   
+  client.ts        |   27.45 |    11.53 |   21.05 |   29.54 | 24,30,44-77,82-95 
+ src/auth          |      75 |       75 |   77.77 |   75.86 |                   
+  AuthContext.tsx  |      75 |       75 |   77.77 |   75.86 | 22,30,41-42,55-57 
+ src/components    |   85.56 |    92.68 |   76.31 |   86.36 |                   
+  BookingCard.tsx  |   88.88 |    95.83 |      75 |   88.88 | 32,90             
+  EventCard.tsx    |   84.61 |       95 |    62.5 |    87.5 | 89-98,119         
+  Layout.tsx       |      80 |      100 |   83.33 |      80 | 36-37             
+  ...chFilters.tsx |   73.91 |       75 |   66.66 |   73.68 | 27-28,38-39,50    
+ src/lib           |     100 |    91.66 |     100 |     100 |                   
+  format.ts        |     100 |       75 |     100 |     100 | 42                
+ src/pages         |    91.2 |    76.14 |   85.18 |    91.5 |                   
+  AdminPage.tsx    |   88.13 |    77.77 |   82.75 |   88.23 | ...16,158-164,176 
+  AuthPage.tsx     |    92.3 |    61.76 |      80 |   91.66 | 29,75             
+  EventsPage.tsx   |   95.83 |    91.66 |      90 |      95 | 57                
+  ...kingsPage.tsx |   93.75 |       80 |      90 |     100 | 20,47             
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 79.17% ( 270/341 )
+Branches     : 75.51% ( 182/241 )
+Functions    : 74.07% ( 100/135 )
+Lines        : 79.72% ( 236/296 )
+================================================================================

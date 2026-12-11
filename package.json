@@ -1,0 +1,12 @@
+{
+  "name": "event-booking",
+  "private": true,
+  "description": "Front Row: Event Ticket Booking System (backend + frontend)",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "seed": "npm --prefix backend run seed"
+  }
+}

@@ -1,0 +1,127 @@
+BACKEND TEST REPORT  (2026-12-11)
+Command: cd backend && npm run test:coverage   (Jest + Supertest against PostgreSQL)
+
+Suites: 6/6 passed   Tests: 107/107 passed   Failed: 0
+
+PASS tests/auth.test.ts
+  ✓ POST /api/auth/register › creates a user and returns it without the password
+  ✓ POST /api/auth/register › stores a hashed password, never the plain text
+  ✓ POST /api/auth/register › normalises the email to lower case
+  ✓ POST /api/auth/register › rejects a duplicate email with 409
+  ✓ POST /api/auth/register › rejects missing name with 400
+  ✓ POST /api/auth/register › rejects invalid email with 400
+  ✓ POST /api/auth/register › rejects short password with 400
+  ✓ POST /api/auth/register › ignores a role sent by the client, so users cannot make themselves admin
+  ✓ POST /api/auth/register › gives the ADMIN role to emails listed in ADMIN_EMAILS
+  ✓ POST /api/auth/login › returns a JWT carrying the user id and role
+  ✓ POST /api/auth/login › accepts the email in any case
+  ✓ POST /api/auth/login › rejects a wrong password with 401
+  ✓ POST /api/auth/login › rejects an unknown email with the same 401 message
+  ✓ POST /api/auth/login › rejects a missing password with 400
+
+PASS tests/bookings.test.ts
+  ✓ POST /api/events/:id/add-seats › lets an admin add seats
+  ✓ POST /api/events/:id/add-seats › forbids a normal user with 403
+  ✓ POST /api/events/:id/add-seats › rejects seats = 0 with 400
+  ✓ POST /api/events/:id/add-seats › rejects seats = -3 with 400
+  ✓ POST /api/events/:id/add-seats › rejects seats = 2.5 with 400
+  ✓ POST /api/events/:id/add-seats › rejects seats = "5" with 400
+  ✓ POST /api/events/:id/add-seats › rejects seats = null with 400
+  ✓ POST /api/events/:id/add-seats › returns 404 for an unknown event
+  ✓ POST /api/events/:id/book › books tickets, records the booking and reduces seats
+  ✓ POST /api/events/:id/book › stores the user, event, tickets, total, time and status in the database
+  ✓ POST /api/events/:id/book › keeps the price paid even if the ticket price changes later
+  ✓ POST /api/events/:id/book › allows booking exactly the remaining seats
+  ✓ POST /api/events/:id/book › rejects zero tickets with 400 and leaves seats unchanged
+  ✓ POST /api/events/:id/book › rejects negative tickets with 400 and leaves seats unchanged
+  ✓ POST /api/events/:id/book › rejects fractional tickets with 400 and leaves seats unchanged
+  ✓ POST /api/events/:id/book › rejects a numeric string tickets with 400 and leaves seats unchanged
+  ✓ POST /api/events/:id/book › rejects null tickets with 400 and leaves seats unchanged
+  ✓ POST /api/events/:id/book › rejects missing tickets with 400 and leaves seats unchanged
+  ✓ POST /api/events/:id/book › rejects more tickets than seats available with 409 and leaves seats unchanged
+  ✓ POST /api/events/:id/book › rejects booking a sold-out event with 409
+  ✓ POST /api/events/:id/book › rejects booking an event that has already happened with 409
+  ✓ POST /api/events/:id/book › returns 404 for an unknown event
+  ✓ POST /api/events/:id/book › requires authentication
+  ✓ POST /api/events/:id/book › never oversells when many users book the last seats at the same time
+  ✓ GET /api/bookings/me › returns only the caller's bookings, newest first, with event details
+  ✓ GET /api/bookings/me › includes cancelled bookings and bookings for past events
+  ✓ GET /api/bookings/me › requires authentication
+  ✓ POST /api/bookings/:id/cancel › cancels the booking and returns its tickets to the event
+  ✓ POST /api/bookings/:id/cancel › does not let another user cancel the booking
+  ✓ POST /api/bookings/:id/cancel › does not let an admin cancel someone else's booking
+  ✓ POST /api/bookings/:id/cancel › rejects a second cancellation with 409 and does not return seats twice
+  ✓ POST /api/bookings/:id/cancel › returns seats only once when the same booking is cancelled twice at the same time
+  ✓ POST /api/bookings/:id/cancel › rejects cancelling once the event has started
+  ✓ POST /api/bookings/:id/cancel › returns 404 for an unknown booking
+  ✓ POST /api/bookings/:id/cancel › returns 400 for a non-numeric booking id
+  ✓ deleting an event › also removes its bookings
+
+PASS tests/errors.test.ts
+  ✓ error handling › returns a JSON 404 for unknown routes
+  ✓ error handling › returns 400 for a malformed JSON body
+  ✓ error handling › lists every invalid field in error details
+  ✓ error handling › returns 409, not 500, when the same email registers twice at the same time
+  ✓ error handling › rejects a correctly signed token with an invalid payload
+  ✓ error handling › rejects an expired token
+
+PASS tests/events.test.ts
+  ✓ authentication on event routes › rejects requests without a token with 401
+  ✓ authentication on event routes › rejects a malformed or forged token with 401
+  ✓ POST /api/events › lets an admin create an event
+  ✓ POST /api/events › forbids a normal user with 403
+  ✓ POST /api/events › rejects a duplicate event code with 409 and a clear message
+  ✓ POST /api/events › treats event codes case-insensitively and stores them in upper case
+  ✓ POST /api/events › rejects missing name with 400
+  ✓ POST /api/events › rejects unknown category with 400
+  ✓ POST /api/events › rejects invalid date with 400
+  ✓ POST /api/events › rejects a date in the past with 400
+  ✓ POST /api/events › rejects negative price with 400
+  ✓ POST /api/events › rejects fractional seats with 400
+  ✓ POST /api/events › rejects negative seats with 400
+  ✓ POST /api/events › rejects blank code with 400
+  ✓ GET /api/events › lists only upcoming events, soonest first
+  ✓ GET /api/events/:id › returns a single event
+  ✓ GET /api/events/:id › returns 404 for an unknown event
+  ✓ GET /api/events/:id › returns 400 for a non-numeric id
+  ✓ GET /api/events/search › matches part of the name, ignoring case
+  ✓ GET /api/events/search › filters by venue
+  ✓ GET /api/events/search › filters by category
+  ✓ GET /api/events/search › filters by date range (inclusive)
+  ✓ GET /api/events/search › filters by price range (inclusive)
+  ✓ GET /api/events/search › combines filters
+  ✓ GET /api/events/search › never returns past events
+  ✓ GET /api/events/search › returns every upcoming event when no filters are given
+  ✓ GET /api/events/search › rejects an unknown category with 400
+  ✓ GET /api/events/search › rejects a non-numeric price with 400
+  ✓ GET /api/events/search › rejects a min price above the max price with 400
+  ✓ GET /api/events/search › rejects an invalid date with 400
+  ✓ GET /api/events/search › rejects a start date after the end date with 400
+  ✓ PUT /api/events/:id › lets an admin update some fields and keeps the rest
+  ✓ PUT /api/events/:id › allows an event to keep its own code
+  ✓ PUT /api/events/:id › rejects changing to another event's code with 409
+  ✓ PUT /api/events/:id › forbids a normal user with 403
+  ✓ PUT /api/events/:id › returns 404 for an unknown event
+  ✓ PUT /api/events/:id › rejects invalid fields and an empty update with 400
+  ✓ DELETE /api/events/:id › lets an admin delete an event
+  ✓ DELETE /api/events/:id › forbids a normal user with 403
+  ✓ DELETE /api/events/:id › returns 404 for an unknown event
+
+PASS tests/health.test.ts
+  ✓ GET /api/health › responds with 200 and status ok
+
+PASS tests/unit/bookingRules.test.ts
+  ✓ calculateTotalPrice › multiplies ticket price by number of tickets
+  ✓ calculateTotalPrice › avoids floating-point errors by working in cents
+  ✓ assertCanBook › allows booking up to the seats available for a future event
+  ✓ assertCanBook › rejects an event that starts now or earlier
+  ✓ assertCanBook › rejects a sold-out event
+  ✓ assertCanBook › rejects more tickets than seats, using singular wording for one seat
+  ✓ assertCanCancel › allows the owner to cancel a confirmed booking before the event
+  ✓ assertCanCancel › rejects anyone who is not the owner
+  ✓ assertCanCancel › rejects a booking that is already cancelled
+  ✓ assertCanCancel › rejects once the event has started
+
+
+Coverage summary (jest --coverage):
+  Statements 97.41% | Branches 82.25% | Functions 98.16% | Lines 98.07%
