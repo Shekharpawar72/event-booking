@@ -37,7 +37,7 @@ export function BookingCard({ booking, onCancel, now, style }: BookingCardProps)
 
   return (
     <article
-      className={`ticket flex animate-rise flex-col gap-4 p-5 [--tear:50%] sm:flex-row sm:items-center ${cancelled ? 'opacity-70' : ''}`}
+      className={`ticket flex animate-rise flex-col gap-4 p-5 sm:flex-row sm:items-center ${cancelled ? 'opacity-70' : ''}`}
       style={style}
     >
       <div className="flex min-w-0 flex-1 gap-4">

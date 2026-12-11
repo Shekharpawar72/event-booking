@@ -60,8 +60,10 @@ export function EventCard({ event, onBook, now, style }: EventCardProps) {
         </div>
       </div>
 
-      {/* --tear on .ticket puts the side notches level with this perforation. */}
-      <div className="perforation mx-4 mt-auto" />
+      {/* Perforated tear line with notches cut into both edges. */}
+      <div className="tear mt-auto py-1" aria-hidden="true">
+        <div className="perforation mx-5" />
+      </div>
 
       <div className="flex items-center justify-between gap-3 p-5 pt-4">
         <div>
