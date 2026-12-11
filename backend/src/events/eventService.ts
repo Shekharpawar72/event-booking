@@ -31,7 +31,7 @@ export class EventService {
   }
 
   async addSeats(id: number, seats: number): Promise<Event> {
-    return this.orNotFound(await this.events.addSeats(id, seats), id);
+    return this.orNotFound(await this.events.adjustSeats(id, seats), id);
   }
 
   private orNotFound(event: Event | null, id: number): Event {

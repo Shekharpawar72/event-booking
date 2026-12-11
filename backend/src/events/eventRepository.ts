@@ -24,8 +24,10 @@ export interface EventRepository {
   update(id: number, changes: UpdateEventInput): Promise<Event | null>;
   /** Returns false if the event does not exist. */
   delete(id: number): Promise<boolean>;
-  /** Returns the updated event, or null if it does not exist. */
-  addSeats(id: number, seats: number): Promise<Event | null>;
+  /** Like findById, but locks the row until the surrounding transaction ends. */
+  findByIdForUpdate(id: number): Promise<Event | null>;
+  /** Adds `delta` seats (negative to remove). Returns the updated event, or null if it does not exist. */
+  adjustSeats(id: number, delta: number): Promise<Event | null>;
 }
 
 const COLUMNS = `id, code, name, venue, category, date_time AS "dateTime",
@@ -115,10 +117,15 @@ export class PgEventRepository implements EventRepository {
     return rowCount === 1;
   }
 
-  async addSeats(id: number, seats: number): Promise<Event | null> {
+  async findByIdForUpdate(id: number): Promise<Event | null> {
+    const { rows } = await this.db.query(`SELECT ${COLUMNS} FROM events WHERE id = $1 FOR UPDATE`, [id]);
+    return rows[0] ?? null;
+  }
+
+  async adjustSeats(id: number, delta: number): Promise<Event | null> {
     const { rows } = await this.db.query(
       `UPDATE events SET seats_available = seats_available + $2 WHERE id = $1 RETURNING ${COLUMNS}`,
-      [id, seats],
+      [id, delta],
     );
     return rows[0] ?? null;
   }
