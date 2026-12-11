@@ -1,4 +1,8 @@
+import { DatabaseError } from 'pg';
 import { Queryable } from '../db/pool';
+import { ConflictError } from '../errors';
+
+export const EMAIL_TAKEN = 'This email is already registered';
 
 export type Role = 'USER' | 'ADMIN';
 
@@ -34,10 +38,18 @@ export class PgUserRepository implements UserRepository {
   }
 
   async create(user: NewUser): Promise<User> {
-    const { rows } = await this.db.query(
-      `INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, $4) RETURNING ${COLUMNS}`,
-      [user.name, user.email, user.passwordHash, user.role],
-    );
-    return rows[0];
+    try {
+      const { rows } = await this.db.query(
+        `INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, $4) RETURNING ${COLUMNS}`,
+        [user.name, user.email, user.passwordHash, user.role],
+      );
+      return rows[0];
+    } catch (error) {
+      // Two simultaneous sign-ups with the same email: the unique constraint is the final word.
+      if (error instanceof DatabaseError && error.code === '23505') {
+        throw new ConflictError(EMAIL_TAKEN);
+      }
+      throw error;
+    }
   }
 }

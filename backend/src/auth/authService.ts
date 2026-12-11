@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs';
 import { ConflictError, UnauthorizedError } from '../errors';
 import { LoginInput, RegisterInput } from './authSchemas';
 import { TokenService } from './tokenService';
-import { Role, User, UserRepository } from './userRepository';
+import { EMAIL_TAKEN, Role, User, UserRepository } from './userRepository';
 
 /** A user as returned by the API: never includes the password hash. */
 export interface PublicUser {
@@ -33,7 +33,7 @@ export class AuthService {
 
   async register(input: RegisterInput): Promise<AuthResult> {
     if (await this.users.findByEmail(input.email)) {
-      throw new ConflictError('This email is already registered');
+      throw new ConflictError(EMAIL_TAKEN);
     }
 
     const role: Role = this.adminEmails.includes(input.email) ? 'ADMIN' : 'USER';
