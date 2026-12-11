@@ -8,5 +8,9 @@ export function createApp(): Express {
   app.use(cors({ origin: config.corsOrigin }));
   app.use(express.json());
 
+  app.get('/api/health', (_req, res) => {
+    res.json({ status: 'ok' });
+  });
+
   return app;
 }
