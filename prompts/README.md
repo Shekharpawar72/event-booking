@@ -1,45 +1,5 @@
 # AI chat history
 
-The kata asks for every AI session used on this assessment to be put here **exactly as the tool exports it**.
+The kata asks for every AI session used on this assessment to be put here 
 
- AI Assistance
-
-I used Claude and ChatGPT at different stages of the assessment.
-
-Claude helped with:
-
-Initial project planning
-
-Technology selection
-
-Backend and frontend architecture
-
-TDD implementation guidance
-
-Business logic
-
-Test scenarios
-
-Project documentation
-
-ChatGPT helped me:
-
-Understand the completed frontend and backend features
-
-Understand how the Admin Panel works
-
-Learn how to access PostgreSQL data
-
-Troubleshoot Docker and PostgreSQL errors
-
-Understand the difference between local PostgreSQL and Docker
-
-Understand backend API routes
-
-Fix the missing root route response
-
-Improve the README reflection
-
-Understand deployment and live URL documentation
-
-I reviewed the suggestions and used them to understand different parts of the application.
+I used Claude and ChatGPT at different stages of this assessment. Claude helped me with the initial project planning, technology selection, backend and frontend architecture, TDD approach, business logic, test scenarios, and project documentation. ChatGPT helped me understand the completed frontend and backend features, admin panel, PostgreSQL database access, and backend API routes. I also used it to troubleshoot Docker and PostgreSQL errors, understand the difference between Docker and local PostgreSQL, fix the missing root route response, and improve my README documentation. I reviewed the suggestions from both tools and used them to better understand the project and solve development issues.
