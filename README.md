@@ -291,7 +291,14 @@ The commit history follows red → green → refactor. Each feature starts with 
 Every commit where AI was involved (all of them) has a `Co-Authored-By: Claude …` trailer.
 
 ### Reflection
-> ✏️ *Rewrite this section in your own words before submitting. The interviewers will ask about it.*
+>
+AI was really helpful during this project, especially when I faced errors or got stuck while implementing something. It helped me understand new concepts, find bugs, improve my code, and write test cases.
+
+At the same time, I realized that I cannot just copy and paste whatever AI suggests. I had to understand the code, check whether it actually worked, and make changes based on my project requirements. This helped me improve my problem-solving and debugging skills.
+
+One thing I learned is that AI can make development easier, but I should always understand what I am building and why I am using a particular solution.
+
+**Where I'd do things differently:** Next time, I would plan the project more carefully before starting development. I would write test cases earlier, break bigger tasks into smaller steps, and spend more time trying to solve problems myself before asking AI for help.
 
 AI made it fast to go from the brief to a working, well-tested system. It was especially useful for listing
 edge cases I might have missed, like simultaneous cancellations and email-case duplicates, and for boilerplate such as config, schemas and test setup.
