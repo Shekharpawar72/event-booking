@@ -7,6 +7,7 @@ delete events and add seats.
 Live Links
 
 Frontend (Live Demo): https://event-booking-sigma-wheat.vercel.app/
+
 Backend : https://event-booking-u0kw.onrender.com
 
 
