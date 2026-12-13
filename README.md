@@ -4,6 +4,11 @@ A full-stack event ticketing app built test-first for the Incubyte TDD kata. Use
 upcoming concerts, conferences, sports and theatre, book tickets and cancel bookings. Admins create, edit and
 delete events and add seats.
 
+Live Links
+
+Frontend (Live Demo): https://event-booking-sigma-wheat.vercel.app/login
+
+
 | | |
 |---|---|
 | **Backend** | Node.js 20+, TypeScript, Express 5, PostgreSQL (`pg`), JWT, bcrypt, zod |
