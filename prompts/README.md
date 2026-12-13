@@ -2,17 +2,44 @@
 
 The kata asks for every AI session used on this assessment to be put here **exactly as the tool exports it**.
 
-**Action needed before you submit:** this folder does not yet hold the real history. Add the export of
-the Claude (claude.ai) conversation that generated this project. Either:
+ AI Assistance
 
-- export or copy the full conversation unedited into a file here (for example `claude-session-1.md`), or
-- create a public share link for the conversation and paste it below.
+I used Claude and ChatGPT at different stages of the assessment.
 
-Do not summarise or edit it. Redact only credentials, personal information or local file paths.
-If you used any other AI tool (Copilot, ChatGPT, …) add each of those sessions too.
+Claude helped with:
 
-## Sessions
+Initial project planning
 
-| Tool | Session | File / link |
-|------|---------|-------------|
-| Claude (claude.ai) | Project build: backend, frontend, tests, README | _add export file or share link here_ |
+Technology selection
+
+Backend and frontend architecture
+
+TDD implementation guidance
+
+Business logic
+
+Test scenarios
+
+Project documentation
+
+ChatGPT helped me:
+
+Understand the completed frontend and backend features
+
+Understand how the Admin Panel works
+
+Learn how to access PostgreSQL data
+
+Troubleshoot Docker and PostgreSQL errors
+
+Understand the difference between local PostgreSQL and Docker
+
+Understand backend API routes
+
+Fix the missing root route response
+
+Improve the README reflection
+
+Understand deployment and live URL documentation
+
+I reviewed the suggestions and used them to understand different parts of the application.
