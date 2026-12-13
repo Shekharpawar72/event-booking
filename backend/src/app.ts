@@ -1,3 +1,4 @@
+
 import express, { Express } from 'express';
 import cors from 'cors';
 import { config } from './config';
@@ -16,7 +17,7 @@ import { BookingService, TransactionRunner } from './bookings/bookingService';
 import { bookingRoutes, eventBookingRoutes } from './bookings/bookingRoutes';
 
 /**
- * Builds the Express application and wires dependencies together (the composition root).
+ * Builds the Express application and wires dependencies together.
  * Kept separate from server.ts so tests can drive it with Supertest.
  */
 export function createApp(): Express {
@@ -26,25 +27,64 @@ export function createApp(): Express {
 
   const inTransaction: TransactionRunner = (work) =>
     withTransaction((client) =>
-      work({ events: new PgEventRepository(client), bookings: new PgBookingRepository(client) }),
+      work({
+        events: new PgEventRepository(client),
+        bookings: new PgBookingRepository(client),
+      }),
     );
 
-  const authService = new AuthService(new PgUserRepository(pool), tokens, config.adminEmails);
+  const authService = new AuthService(
+    new PgUserRepository(pool),
+    tokens,
+    config.adminEmails,
+  );
+
   const eventService = new EventService(new PgEventRepository(pool));
-  const bookingService = new BookingService(inTransaction, new PgBookingRepository(pool));
+
+  const bookingService = new BookingService(
+    inTransaction,
+    new PgBookingRepository(pool),
+  );
 
   const app = express();
+
   app.use(cors({ origin: config.corsOrigin }));
   app.use(express.json());
 
-  app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok' });
+  // Root route
+  app.get('/', (_req, res) => {
+    res.status(200).json({
+      success: true,
+      message: 'Event Ticket Booking API is running!',
+      health: '/api/health',
+    });
   });
+
+  // Health check
+  app.get('/api/health', (_req, res) => {
+    res.status(200).json({
+      status: 'ok',
+    });
+  });
+
+  // Authentication routes
   app.use('/api/auth', authRoutes(authService));
-  app.use('/api/events', requireAuth, eventBookingRoutes(bookingService, eventService), eventRoutes(eventService));
+
+  // Event routes
+  app.use(
+    '/api/events',
+    requireAuth,
+    eventBookingRoutes(bookingService, eventService),
+    eventRoutes(eventService),
+  );
+
+  // Booking routes
   app.use('/api/bookings', requireAuth, bookingRoutes(bookingService));
 
+  // Error handling
   app.use(notFoundHandler);
   app.use(errorHandler);
+
   return app;
 }
+
